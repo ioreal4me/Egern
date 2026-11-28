@@ -4,7 +4,7 @@
 
 ## 模块
 ```
-https://raw.githubusercontent.com/ioreal4me/Egern/main/Egern/修改部分.yaml
+https://raw.githubusercontent.com/ioreal4me/Egern/main/Module/修改部分.yaml
 ```
 
 ## 规则
