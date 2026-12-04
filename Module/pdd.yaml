@@ -1,5 +1,5 @@
 name: 拼多多
-description: 移除开屏广告、底栏多多视频、会场入口、聊天页面精选推荐及推广，精简首页和个人中心。
+description: 拼多多app净化
 icon: https://raw.githubusercontent.com/ioreal4me/Egern/main/icon/pdd.png
 dns: {}
 rules:
@@ -200,74 +200,62 @@ rewrites:
       headers:
         Content-Type: application/json
       body: '{}'
-- match: ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?
-  actions:
-  - response_body:
-      jq: delpaths([["result","dy_module","irregular_banner_dy"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?
-  actions:
-  - response_body:
-      jq: delpaths([["result","icon_set"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?
-  actions:
-  - response_body:
-      jq: delpaths([["result","search_bar_hot_query"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?
-  actions:
-  - response_body:
-      jq: delpaths([["result","dy_module","irregular_banner_dy"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?
-  actions:
-  - response_body:
-      jq: .result.bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.buffer_bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.all_top_opts |= map(del(.selected_image, .image, .height, .width))
-- match: ^https:\/\/api\.pinduoduo\.com\/search\?
-  actions:
-  - response_body:
-      jq: delpaths([["expansion"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?
-  actions:
-  - response_body:
-      jq: delpaths([["monthly_card_entrance"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?
-  actions:
-  - response_body:
-      jq: delpaths([["personal_center_style_v2_vo"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?
-  actions:
-  - response_body:
-      jq: delpaths([["icon_set","icons"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?
-  actions:
-  - response_body:
-      jq: delpaths([["icon_set","top_personal_icons"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\?
-  actions:
-  - response_body:
-      jq: delpaths([["bottom_section_list"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\?
-  actions:
-  - response_body:
-      jq: delpaths([["ui","bottom_section"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\?
-  actions:
-  - response_body:
-      jq: delpaths([["ui","live_section","float_info"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/order_detail_group\?
-  actions:
-  - response_body:
-      jq: delpaths([["data","goods_list"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/order\/
-  actions:
-  - response_body:
-      jq: delpaths([["marketing_banner_vo"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/order\/
-  actions:
-  - response_body:
-      jq: delpaths([["shipping","banner_above_recommend"]])
-- match: ^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/order_list_v4\?
-  actions:
-  - response_body:
-      jq: .orders |= map(.order_buttons |= map(del(.order_growth_tip)))
+body_rewrites:
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?'
+      filter: 'del(.result.dy_module.irregular_banner_dy)'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?'
+      filter: 'del(.result.icon_set)'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?'
+      filter: 'del(.result.search_bar_hot_query)'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?'
+      filter: 'del(.result.dy_module.irregular_banner_dy)'
+  # ciallo~
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?'
+      filter: '.result.bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.buffer_bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.all_top_opts |= map(del(.selected_image, .image, .height, .width))'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/search\?'
+      filter: 'del(.expansion)'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?'
+      filter: 'del(.monthly_card_entrance)'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?'
+      filter: 'del(.personal_center_style_v2_vo)'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?'
+      filter: 'del(.icon_set.icons)'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?'
+      filter: 'del(.icon_set.top_personal_icons)'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\?'
+      filter: 'del(.bottom_section_list)'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\?'
+      filter: 'del(.ui.bottom_section)'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\?'
+      filter: 'del(.ui.live_section.float_info)'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/order_detail_group\?'
+      filter: 'del(.data.goods_list)'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/order\/'
+      filter: 'del(.marketing_banner_vo)'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/order\/'
+      filter: 'del(.shipping.banner_above_recommend)'
+  - response_jq:
+      match: '^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/order_list_v4\?'
+      filter: '.orders |= map(.order_buttons |= map(del(.order_growth_tip)))'
+  - response_jq:
+      match: '^https://api\.pinduoduo\.com/api/cappuccino/splash'
+      filter: '.splash_list |= map(.show_times = 0 | .end_time = 0)'
 mitm:
   hostnames:
     includes:
