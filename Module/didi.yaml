@@ -30,13 +30,6 @@ rewrites:
       headers:
         Content-Type: application/json
       body: '{}'
-- match: ^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v\d\/pSFCHomePage\?
-  actions:
-  - respond:
-      status: 200
-      headers:
-        Content-Type: application/json
-      body: '{}'
 - match: ^https:\/\/htwkop-st\.xiaojukeji\.com\/gateway\?api=cms\.htw\.delivery\.batch
   actions:
   - respond:
